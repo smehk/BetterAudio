@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="155" viewBox="0 0 320 155" font-family="Segoe UI, Arial, sans-serif"><title>Pin</title>
+<rect x="0" y="0" width="320" height="155" rx="15" fill="#101a29" stroke="none"/><rect x="17" y="14" width="286" height="44" rx="9" fill="#203652" stroke="none"/><g transform="translate(43 36)"><path d="M-5 -6h10q5 0 7 11q0 6-7 0h-10q-7 6-7 0q2-11 7-11Z M-7 0h5 M-4.5 -2.5v5 M5 -1h.2 M8 1h.2" fill="none" stroke="#c4acff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)"><rect x="0" y="-2" width="161" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="125.58" height="4" rx="2" fill="#91ceff" stroke="none"/><circle cx="125.58" cy="0" r="6" fill="#91ceff"/></g>
+</g>
+<g transform="translate(43 78)"><path d="M-10 -8H10V6H0l-6 5V6h-4Z M-5 -1h10" fill="none" stroke="#7fe0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)"><rect x="0" y="-2" width="161" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="67.62" height="4" rx="2" fill="#a8bad1" stroke="none"/><circle cx="67.62" cy="0" r="6" fill="#a8bad1"/></g>
+</g>
+<g transform="translate(43 120)"><path d="M-5 6V-7L8 -10V3 M-5 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M8 3a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="#91ceff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(29 0)"><rect x="0" y="-2" width="161" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="93.38" height="4" rx="2" fill="#a8bad1" stroke="none"/><circle cx="93.38" cy="0" r="6" fill="#a8bad1"/></g>
+</g>
+<g transform="translate(271 36)"><path d="M-7 -9H7L5 -6V0L9 4H-9L-5 0V-6Z M0 4V11" fill="none" stroke="#91ceff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(271 79)"><path d="M-6 2L0 -4L6 2 M0 -4V9" fill="none" stroke="#a8bad1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(271 120)"><path d="M-6 2L0 -4L6 2 M0 -4V9" fill="none" stroke="#a8bad1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

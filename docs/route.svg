@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="155" viewBox="0 0 320 155" font-family="Segoe UI, Arial, sans-serif"><title>Drag and drop</title>
+<rect x="0" y="0" width="320" height="155" rx="15" fill="#101a29" stroke="none"/><path d="M160 12V143" fill="none" stroke="#314155" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(26 35)"><g transform="translate(0 0)"><path d="M-10 0V-2A10 10 0 0 1 10 -2V0 M-10 0h5v9h-3q-2 0-2-2Z M10 0h-5v9h3q2 0 2-2Z" fill="none" stroke="#91ceff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(26 0)"><rect x="0" y="-2" width="79" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="48.19" height="4" rx="2" fill="#91ceff" stroke="none"/><circle cx="48.19" cy="0" r="6" fill="#91ceff"/></g>
+</g>
+<g transform="translate(188 35)"><g transform="translate(0 0)"><path d="M-8 -12h16v24h-16Z M0 -7v1 M-4 4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" fill="none" stroke="#91ceff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(26 0)"><rect x="0" y="-2" width="79" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="37.129999999999995" height="4" rx="2" fill="#91ceff" stroke="none"/><circle cx="37.129999999999995" cy="0" r="6" fill="#91ceff"/></g>
+</g>
+<rect x="14" y="65" width="129" height="52" rx="9" fill="#1b2b3d" stroke="none"/><g transform="translate(36 90)"><g transform="translate(0 0)"><path d="M-5 6V-7L8 -10V3 M-5 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M8 3a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="#7491ac" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(26 0)"><rect x="0" y="-2" width="79" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="22.12" height="4" rx="2" fill="#7491ac" stroke="none"/><circle cx="22.12" cy="0" r="6" fill="#7491ac"/></g>
+</g>
+<rect x="172" y="65" width="132" height="52" rx="9" fill="#183044" stroke="#91ceff"/><g transform="translate(193 90)"><g transform="translate(0 0)"><path d="M-5 6V-7L8 -10V3 M-5 6a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M8 3a3 3 0 1 1-6 0a3 3 0 1 1 6 0" fill="none" stroke="#7fe0c0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(26 0)"><rect x="0" y="-2" width="79" height="4" rx="2" fill="#405066" stroke="none"/><rect x="0" y="-2" width="34.76" height="4" rx="2" fill="#7fe0c0" stroke="none"/><circle cx="34.76" cy="0" r="6" fill="#7fe0c0"/></g>
+</g>
+<path d="M103 89 Q141 135 179 91 M168 93L179 90L180 102" fill="none" stroke="#f6f9ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(231 93)"><path d="M0 0L5 30L12 22L19 34L25 30L18 18L29 16Z" fill="white" stroke="#0a1424" stroke-width="2" stroke-linejoin="round"/></g>
+</svg>
