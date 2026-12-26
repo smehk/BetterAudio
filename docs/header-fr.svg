@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252" font-family="Segoe UI,Arial,sans-serif" fill="#f4f7fc">
+<title>Better Audio · Mélangeur de volume pour Windows</title>
+<rect width="960" height="252" rx="22" fill="#11161d"/>
+<rect x="42" y="45" width="52" height="6" rx="3" fill="#404b5b"/><rect x="42" y="45" width="16.64" height="6" rx="3" fill="#8ccaff"/><circle cx="58.64" cy="48" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<rect x="42" y="61" width="52" height="6" rx="3" fill="#404b5b"/><rect x="42" y="61" width="40.04" height="6" rx="3" fill="#8ccaff"/><circle cx="82.03999999999999" cy="64" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<rect x="42" y="77" width="52" height="6" rx="3" fill="#404b5b"/><rect x="42" y="77" width="22.88" height="6" rx="3" fill="#8ccaff"/><circle cx="64.88" cy="80" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<text x="40" y="153" font-size="58" font-weight="700" letter-spacing="-2">Better Audio</text>
+<text x="43" y="196" font-size="21" fill="#b2c3d7">Mélangeur de volume pour Windows</text>
+<rect x="454" y="24" width="480" height="204" rx="14" fill="#171e28" stroke="#34404e"/>
+<path d="M694 24V228M454 84H934" stroke="#34404e"/>
+<text x="477" y="53" font-size="18" font-weight="600">Casque</text><text x="671" text-anchor="end" y="53" font-size="15" fill="#8ccaff">72%</text>
+<rect x="477" y="64" width="194" height="6" rx="3" fill="#404b5b"/><rect x="477" y="64" width="139.68" height="6" rx="3" fill="#8ccaff"/><circle cx="616.6800000000001" cy="67" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<text x="477" y="113" font-size="16" font-weight="400">Jeu</text><text x="671" text-anchor="end" y="113" font-size="15" fill="#8ccaff">85%</text>
+<rect x="477" y="132" width="194" height="6" rx="3" fill="#404b5b"/><rect x="477" y="132" width="164.9" height="6" rx="3" fill="#8ccaff"/><circle cx="641.9" cy="135" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<text x="477" y="174" font-size="16" font-weight="400">Discussion</text><text x="671" text-anchor="end" y="174" font-size="15" fill="#8ccaff">45%</text>
+<rect x="477" y="193" width="194" height="6" rx="3" fill="#404b5b"/><rect x="477" y="193" width="87.3" height="6" rx="3" fill="#8ccaff"/><circle cx="564.3" cy="196" r="8" fill="#8ccaff" stroke="#171e28" stroke-width="3"/>
+<text x="717" y="53" font-size="18" font-weight="600">Enceintes</text><text x="911" text-anchor="end" y="53" font-size="15" fill="#7bdebe">52%</text>
+<rect x="717" y="64" width="194" height="6" rx="3" fill="#404b5b"/><rect x="717" y="64" width="100.88" height="6" rx="3" fill="#7bdebe"/><circle cx="817.88" cy="67" r="8" fill="#7bdebe" stroke="#171e28" stroke-width="3"/>
+<text x="717" y="113" font-size="16" font-weight="400">Musique</text><text x="911" text-anchor="end" y="113" font-size="15" fill="#7bdebe">28%</text>
+<rect x="717" y="132" width="194" height="6" rx="3" fill="#404b5b"/><rect x="717" y="132" width="54.32" height="6" rx="3" fill="#7bdebe"/><circle cx="771.32" cy="135" r="8" fill="#7bdebe" stroke="#171e28" stroke-width="3"/>
+<text x="717" y="174" font-size="16" font-weight="400">Navigateur</text><text x="911" text-anchor="end" y="174" font-size="15" fill="#7bdebe">65%</text>
+<rect x="717" y="193" width="194" height="6" rx="3" fill="#404b5b"/><rect x="717" y="193" width="126.1" height="6" rx="3" fill="#7bdebe"/><circle cx="843.1" cy="196" r="8" fill="#7bdebe" stroke="#171e28" stroke-width="3"/>
+</svg>

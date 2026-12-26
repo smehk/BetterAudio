@@ -1,0 +1,33 @@
+﻿using System;
+
+namespace MixerCore.Extensions
+{
+    public enum OSVersions : int
+    {
+        RS3 = 16299,
+        RS4 = 17134,
+        RS5_1809 = 17763,
+        Version19H1 = 18362,
+        Version21H2 = 21390,
+        Windows11 = 22000,
+        Windows11_22H2 = 22621, // floor for DWMWA_SYSTEMBACKDROP_TYPE (native Mica/Acrylic)
+    }
+
+    public static class OperatingSystemExtensions
+    {
+        public static bool IsAtLeast(this OperatingSystem os, OSVersions version)
+        {
+            return os.Version.Build >= (int)version;
+        }
+
+        public static bool IsGreaterThan(this OperatingSystem os, OSVersions version)
+        {
+            return os.Version.Build > (int)version;
+        }
+
+        public static bool IsLessThan(this OperatingSystem os, OSVersions version)
+        {
+            return os.Version.Build < (int)version;
+        }
+    }
+}

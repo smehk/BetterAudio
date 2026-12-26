@@ -1,0 +1,76 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Stable version (vX.Y.Z)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+concurrency:
+  group: windows-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.event.release.prerelease != true
+    runs-on: windows-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - id: version
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+        run: |
+          if ($env:TAG -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Use vX.Y.Z' }
+          "tag=$env:TAG" >> $env:GITHUB_OUTPUT
+          $version = $env:TAG.Substring(1)
+          ./package.ps1 -Version $version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            Releases/*-Setup.exe
+            Releases/*-full.nupkg
+            Releases/releases.win.json
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+          path: release
+      - name: Publish stable assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.package.outputs.tag }}
+        run: |
+          set -eu
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+            for file in release/*; do
+              if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$(basename "$file")"; then
+                gh release upload "$TAG" "$file"
+              fi
+            done
+          else
+            gh release create "$TAG" release/* --target "$GITHUB_SHA" --title "Better Audio ${TAG#v}" --generate-notes
+          fi

@@ -1,0 +1,132 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <StartupObject>MixerCore.Program</StartupObject><OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <!-- Declare the real minimum OS the code needs. The media features
+         (GlobalSystemMediaTransportControls) require 10.0.17763; declaring this
+         floor satisfies the CA1416 platform-compatibility analyzer for the WinRT
+         and Win32 (GDI+, Forms.Screen, Registry) call sites. -->
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>MixerCore</RootNamespace>
+    <AssemblyName>BetterAudio</AssemblyName>
+    <NuGetAudit>false</NuGetAudit>
+    <Platforms>x86;x64</Platforms>
+    <PlatformTarget>x86</PlatformTarget>
+    <ApplicationIcon>Assets\BetterAudio.ico</ApplicationIcon>
+    <ApplicationManifest>App.manifest</ApplicationManifest>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Theme and product metadata are defined in Properties/AssemblyInfo.cs. -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <!-- Preserve warnings-as-errors behavior from the legacy project. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- CA1416: this is a Windows-exclusive desktop app. The platform-compatibility
+         analyzer flags hundreds of valid Win32/GDI+/WinForms/WinRT call sites; every
+         OS-version-specific call is already runtime-gated (OSVersions.IsAtLeast).
+         WFAC010: WPF owns DPI awareness via App.manifest (PerMonitorV2); the WinForms
+         high-DPI manifest check does not apply here and must not strip the manifest. -->
+    <NoWarn>$(NoWarn);CA1416;WFAC010</NoWarn>
+
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86' OR '$(Configuration)|$(Platform)' == 'VSDebug|x86'">
+    <OutputPath>..\Build\Debug\</OutputPath>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineConstants>$(DefineConstants);X86</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'VSDebug|x86'">
+    <DefineConstants>$(DefineConstants);VSDEBUG</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>..\Build\Release\</OutputPath>
+    <SelfContained>true</SelfContained>
+    <Optimize>true</Optimize>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefineConstants>$(DefineConstants);X86</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Platform)' == 'x64'">
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <OutputPath>..\Build\x64\</OutputPath>
+    <DefineConstants>$(DefineConstants);X64</DefineConstants>
+  </PropertyGroup>
+
+  <!-- NuGet packages. In-box-on-net8 assemblies (System.Memory, System.Buffers,
+       System.Text.Json, System.ValueTuple, Immutable, Unsafe, AsyncInterfaces, etc.)
+       are intentionally dropped; they ship in the shared framework now. -->
+  <ItemGroup>
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ComponentModel.Composition" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Strongly-typed resources: keep the checked-in designer file; the .resx files
+       (incl. 32 satellite cultures) are auto-included as EmbeddedResource by the SDK. -->
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- Assets embedded as WPF resources (referenced via pack:// URIs and Resource lookups). -->
+  <ItemGroup>
+    <Resource Include="Assets\Icon-Light.ico" />
+    <Resource Include="Assets\Icon-Speaker.ico" />
+    <Resource Include="Assets\Icon-Speaker-Light.ico" />
+    <Resource Include="Assets\BetterAudio.ico" />
+    <Resource Include="Assets\tick.wav" />
+    <Resource Include="Assets\tick-crystal.wav" />
+    <Resource Include="Assets\tick-low.wav" />
+    <Resource Include="Assets\tick-muffled.wav" />
+    <Resource Include="Assets\tick-sharp.wav" />
+    <Resource Include="Assets\monkeylow.wav" />
+    <Resource Include="Assets\monkeymid.wav" />
+    <Resource Include="Assets\monkeyhigh.wav" />
+    <Resource Include="Assets\Logo-Dark.png" />
+    <Resource Include="Assets\Logo-Light.png" />
+    <Resource Include="Assets\Icon-Dark.ico" />
+    <Resource Include="Assets\MixerCore-Legacy-Dark.ico" />
+    <Resource Include="Assets\MixerCore-Legacy-Light.ico" />
+    <Resource Include="Assets\icon.png" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>3.6.0</Version>
+    <Authors>smehk</Authors>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Properties\Resources.*.resx" />
+    <EmbeddedResource Include="Properties\Resources.fr-FR.resx" />
+    <Content Include="LICENSE" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>
+
+
+

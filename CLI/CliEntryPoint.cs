@@ -1,0 +1,253 @@
+using MixerCore.Interop.Helpers;
+using System;
+using System.Diagnostics;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace MixerCore.CLI
+{
+    /// <summary>
+    /// Handles CLI arguments before the WPF application starts.
+    /// If CLI args are detected, sends the command to the running instance via pipe
+    /// and outputs the result to the console, then exits.
+    /// </summary>
+    public static class CliEntryPoint
+    {
+        [DllImport("kernel32.dll")]
+        private static extern bool AttachConsole(int dwProcessId);
+        private const int ATTACH_PARENT_PROCESS = -1;
+
+        [DllImport("kernel32.dll")]
+        private static extern bool FreeConsole();
+
+        /// <summary>
+        /// Attach to the parent console and force UTF-8 output.
+        /// Without this, a redirected stdout falls back to the OEM codepage, so box-drawing
+        /// characters in the help banner and accented device names arrive as mojibake in
+        /// wrappers that read UTF-8 (bt.cmd).
+        /// </summary>
+        private static void AttachConsoleForOutput()
+        {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+
+            try
+            {
+                // No BOM: a preamble would corrupt the first line for anything parsing the output.
+                Console.OutputEncoding = new UTF8Encoding(false);
+            }
+            catch (Exception ex)
+            {
+                // Setting the encoding throws when there is no console handle at all
+                // (for example when stdout is closed). Output still works, just in the default codepage.
+                Trace.WriteLine($"CliEntryPoint: could not set UTF-8 console output - {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Check if the app was launched with CLI arguments.
+        /// Returns true if the command was handled (caller should exit).
+        /// Returns false if normal WPF startup should continue.
+        /// </summary>
+        public static bool TryHandleCliArgs(string[] args)
+        {
+            if (args == null || args.Length == 0) return false;
+
+            // Filter out WPF internal args
+            var cliArgs = args.Where(a => !a.StartsWith("-ServerName:")).ToArray();
+            if (cliArgs.Length == 0) return false;
+
+            var firstArg = cliArgs[0].TrimStart('-', '/').ToLowerInvariant();
+
+            // Only handle known CLI commands
+            switch (firstArg)
+            {
+                case "help":
+                case "h":
+                case "?":
+                    AttachConsoleForOutput();
+                    PrintHelp();
+                    FreeConsole();
+                    return true;
+
+                case "version":
+                case "v":
+                    AttachConsoleForOutput();
+                    Console.WriteLine($"BetterAudio v{GetVersion()}");
+                    FreeConsole();
+                    return true;
+
+                case "list-devices":
+                case "list-apps":
+                case "resolve-apps":
+                case "get-volume":
+                case "set-volume":
+                case "mute":
+                case "unmute":
+                case "toggle-mute":
+                case "get-default":
+                case "set-default":
+                case "set-device":
+                case "list-profiles":
+                case "apply-profile":
+                case "presets":
+                case "save":
+                case "apply":
+                case "delete":
+                case "rule-preview":
+                case "rule-apply":
+                case "preset-create":
+                case "watch":
+                case "check-update":
+                case "export-settings":
+                case "import-settings":
+                case "ping":
+                case "doctor":
+                case "batch":
+                case "volume":
+                case "mode":
+                case "profile":
+                case "preset":
+                case "device":
+                case "apps":
+                case "update":
+                case "settings":
+                    AttachConsoleForOutput();
+                    HandleRemoteCommand(cliArgs);
+                    FreeConsole();
+                    return true;
+
+                default:
+                    // Treat a plain argument as a QuickAudio preset alias, e.g. `bt focus`.
+                    if (!cliArgs[0].StartsWith("-") && !cliArgs[0].StartsWith("/"))
+                    {
+                        AttachConsoleForOutput();
+                        HandleRemoteCommand(cliArgs);
+                        FreeConsole();
+                        return true;
+                    }
+                    return false;
+            }
+        }
+
+        private static void HandleRemoteCommand(string[] args)
+        {
+            // Build command string from args
+            var command = string.Join(" ", args.Select(a => a.Contains(" ") ? $"\"{a}\"" : a));
+
+            // Remove leading -- or / from the first arg
+            if (command.StartsWith("--"))
+                command = command.Substring(2);
+            else if (command.StartsWith("-") || command.StartsWith("/"))
+                command = command.Substring(1);
+
+            Console.WriteLine(); // New line after prompt
+
+            // Try to send to running instance
+            var response = PipeClient.SendCommand(command);
+
+            if (response == null)
+            {
+                Console.WriteLine("Error: BetterAudio is not running or not responding.");
+                Console.WriteLine("Start BetterAudio first, then use CLI commands.");
+                return;
+            }
+
+            // Pretty-print JSON responses
+            try
+            {
+                var parsed = Newtonsoft.Json.Linq.JToken.Parse(response);
+                Console.WriteLine(parsed.ToString(Newtonsoft.Json.Formatting.Indented));
+            }
+            catch
+            {
+                Console.WriteLine(response);
+            }
+        }
+
+        private static void PrintHelp()
+        {
+            Console.WriteLine();
+            Console.WriteLine($"BetterAudio v{GetVersion()} - CLI Interface");
+            Console.WriteLine("═══════════════════════════════════════════");
+            Console.WriteLine();
+            Console.WriteLine("Usage: BetterAudio.exe <command> [options]");
+            Console.WriteLine();
+            Console.WriteLine("Commands:");
+            Console.WriteLine("  --list-devices                          List all audio devices and apps");
+            Console.WriteLine("  --list-apps                             List running apps with audio sessions");
+            Console.WriteLine("  --get-volume [--device ID]              Get volume of default/specified device");
+            Console.WriteLine("  --set-volume VALUE [--device ID]        Set volume (0-100 or +N/-N relative)");
+            Console.WriteLine("  --set-volume VALUE --app NAME           Set app volume (absolute or relative)");
+            Console.WriteLine("  --mute [--device ID|--app NAME]         Mute device or app");
+            Console.WriteLine("  --unmute [--device ID|--app NAME]       Unmute device or app");
+            Console.WriteLine("  --toggle-mute [--device ID|--app NAME]  Toggle mute on device or app");
+            Console.WriteLine("  --get-default                           Show current default playback device");
+            Console.WriteLine("  --set-default DEVICE_NAME               Change default playback device");
+            Console.WriteLine("  --set-device APP_EXE DEVICE_NAME        Route app audio to specific device");
+            Console.WriteLine("  --list-profiles                         List saved volume profiles");
+            Console.WriteLine("  --apply-profile NAME                    Apply a saved volume profile");
+            Console.WriteLine("  presets                                 List QuickAudio presets");
+            Console.WriteLine("  save NAME [--all-devices] [--apps-only] Save current setup as a QuickAudio preset");
+            Console.WriteLine("       [--defaults] [--no-apps] [--no-route]  ...also switch default devices / skip apps / don't pin apps");
+            Console.WriteLine("  apply NAME                              Apply a QuickAudio preset");
+            Console.WriteLine("  preset next | preset prev               Apply the next/previous preset (wraps around)");
+            Console.WriteLine("  NAME                                    Apply a QuickAudio preset directly");
+            Console.WriteLine("  --watch                                 Snapshot all devices/volumes (JSON)");
+            Console.WriteLine("  --export-settings [path]                Export all settings to .btsettings file");
+            Console.WriteLine("  --import-settings <path>                Import settings from .btsettings file");
+            Console.WriteLine("  --ping                                  Check if BetterAudio is running");
+            Console.WriteLine("  doctor                                  Diagnose CLI/audio readiness (JSON)");
+            Console.WriteLine("  batch <commands...>                     Run multiple CLI commands sequentially");
+            Console.WriteLine("  resolve-apps QUERY [QUERY...]           Resolve app names for automation");
+            Console.WriteLine("  rule preview --keep APP=VOL --others VOL Preview an app volume rule");
+            Console.WriteLine("  rule apply --keep APP=VOL --others VOL  Apply an app volume rule");
+            Console.WriteLine("  preset create NAME --keep APP=VOL       Create QuickAudio preset from rule");
+            Console.WriteLine("  volume [APP] VALUE                      Friendly alias for set-volume");
+            Console.WriteLine("  mute APP | unmute APP                   Friendly app mute aliases");
+            Console.WriteLine("  toggle-mute APP                         Friendly app toggle mute alias");
+            Console.WriteLine("  mode NAME                               Apply a QuickAudio preset");
+            Console.WriteLine("  --version                               Show version");
+            Console.WriteLine("  --help                                  Show this help");
+            Console.WriteLine();
+            Console.WriteLine("Examples:");
+            Console.WriteLine("  BetterAudio.exe --list-devices");
+            Console.WriteLine("  BetterAudio.exe --set-volume 75");
+            Console.WriteLine("  BetterAudio.exe --set-volume +10");
+            Console.WriteLine("  BetterAudio.exe --set-volume -5 --app spotify");
+            Console.WriteLine("  BetterAudio.exe --mute --device \"Speakers\"");
+            Console.WriteLine("  BetterAudio.exe --toggle-mute --app discord");
+            Console.WriteLine("  BetterAudio.exe --set-default \"Headphones (BEACN Mic)\"");
+            Console.WriteLine("  BetterAudio.exe --set-device spotify.exe \"Headphones\"");
+            Console.WriteLine("  BetterAudio.exe --apply-profile \"Night Mode\"");
+            Console.WriteLine("  bt save focus");
+            Console.WriteLine("  bt save discord --apps-only");
+            Console.WriteLine("  bt save streaming --all-devices");
+            Console.WriteLine("  bt focus");
+            Console.WriteLine("  bt volume discord 67");
+            Console.WriteLine("  bt toggle-mute discord");
+            Console.WriteLine("  bt rule preview --keep valorant=100 --others 15");
+            Console.WriteLine("  bt preset create \"Valorant Focus\" --keep valorant=100 --others 15 --apps-only");
+            Console.WriteLine("  bt batch --set-volume 67 --app discord --set-volume 30 --app vivaldi");
+            Console.WriteLine("  bt mode Discord");
+            Console.WriteLine();
+            Console.WriteLine("Note: BetterAudio must be running for remote commands to work.");
+            Console.WriteLine("All output is JSON for easy scripting and automation.");
+            Console.WriteLine();
+        }
+
+        private static string GetVersion()
+        {
+            try
+            {
+                var version = MixerCore.Interop.Helpers.PackageHelper.Normalize(
+                    System.Reflection.Assembly.GetExecutingAssembly().GetName().Version);
+                return version?.ToString() ?? "unknown";
+            }
+            catch
+            {
+                return "unknown";
+            }
+        }
+    }
+}
