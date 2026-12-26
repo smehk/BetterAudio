@@ -94,7 +94,7 @@ internal sealed class PreferencesWindow:Window {
         line.Children.Add(h);line.Children.Add(new Border{Height=1,Background=cfg.Edge(),Margin=new Thickness(13,3,0,0)});content.Children.Add(line);}
     void Row(string title,string note,params FrameworkElement[] actions){
         var panel=new DockPanel();
-        foreach(var a in actions.Reverse()){
+        foreach(var a in Enumerable.Reverse(actions)){
             DockPanel.SetDock(a,Dock.Right);a.Margin=new Thickness(7,0,0,0);a.VerticalAlignment=VerticalAlignment.Center;panel.Children.Add(a);
         }
         var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center};
