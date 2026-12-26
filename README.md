@@ -28,17 +28,17 @@
 
 ## One mix, two looks
 
-VoiceMeeter Input on the left, AUX Input on the right. Changing the look keeps every level intact.
+Headset on the left, speakers on the right. These illustrations show the same levels in two different styles.
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<img src="docs/line.png" width="100%" alt="Ligne · Glacier"><br>
+<img src="docs/line-en.svg" width="100%" alt="Ligne · Glacier"><br>
 <strong>Ligne · Glacier</strong><br>
 <sub>A thin track with the volume on the handle.</sub>
 </td>
 <td width="50%" align="center" valign="top">
-<img src="docs/studio.png" width="100%" alt="Studio · Iris"><br>
+<img src="docs/studio-en.svg" width="100%" alt="Studio · Iris"><br>
 <strong>Studio · Iris</strong><br>
 <sub>A segmented track with fixed-width digits.</sub>
 </td>
@@ -46,18 +46,18 @@ VoiceMeeter Input on the left, AUX Input on the right. Changing the look keeps e
 </table>
 
 <details>
-<summary>See the slider controls and live preview</summary>
+<summary>Compare four slider handles</summary>
 
 Open **Apparence → Curseur et pourcentage**. Preview four track styles, five palettes and different handles. Move the sample slider without changing your audio.
 
-<p align="center"><img src="docs/settings.png" width="820" alt="Live preview with a circular handle, centered percentages and the Sage palette"></p>
+<p align="center"><img src="docs/settings-en.svg" width="820" alt="Circle, Line, Bar, Pill"></p>
 
 </details>
 
 ## Set up two outputs
 
 1. Install Better Audio and open **Paramètres → Périphériques** from its tray menu.
-2. Pick two outputs, name them and choose their order. VoiceMeeter users can put **Input** next to **AUX Input**.
+2. Pick two outputs, name them and choose their order. For example, put your headset on the left and speakers on the right.
 3. Play audio in an app. Open the mixer and drag its name into the other column. Some apps need playback restarted before they switch outputs.
 
 ## Good to know

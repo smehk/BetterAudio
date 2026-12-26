@@ -28,17 +28,17 @@
 
 ## Le même mixage, deux styles
 
-VoiceMeeter Input à gauche, AUX Input à droite. Les niveaux restent identiques quand tu changes de style.
+Casque à gauche, enceintes à droite. Ces illustrations montrent les mêmes volumes dans deux styles différents.
 
 <table>
 <tr>
 <td width="50%" align="center" valign="top">
-<img src="docs/line.png" width="100%" alt="Ligne · Glacier"><br>
+<img src="docs/line-fr.svg" width="100%" alt="Ligne · Glacier"><br>
 <strong>Ligne · Glacier</strong><br>
 <sub>Une piste fine avec le volume sur le curseur.</sub>
 </td>
 <td width="50%" align="center" valign="top">
-<img src="docs/studio.png" width="100%" alt="Studio · Iris"><br>
+<img src="docs/studio-fr.svg" width="100%" alt="Studio · Iris"><br>
 <strong>Studio · Iris</strong><br>
 <sub>Une piste segmentée et des chiffres à largeur fixe.</sub>
 </td>
@@ -46,18 +46,18 @@ VoiceMeeter Input à gauche, AUX Input à droite. Les niveaux restent identiques
 </table>
 
 <details>
-<summary>Voir les réglages des curseurs et l’aperçu en direct</summary>
+<summary>Comparer quatre formes de poignée</summary>
 
 Dans **Apparence → Curseur et pourcentage**, compare les quatre styles de piste, les cinq palettes et les formes de poignée. Le curseur de démonstration permet de tester le résultat sans changer le son.
 
-<p align="center"><img src="docs/settings.png" width="820" alt="Aperçu en direct avec poignée ronde, pourcentages centrés et palette Sauge"></p>
+<p align="center"><img src="docs/settings-fr.svg" width="820" alt="Cercle, Trait, Barre, Capsule"></p>
 
 </details>
 
 ## Configurer deux sorties
 
 1. Installe Better Audio. Dans le menu de son icône de notification, ouvre **Paramètres → Périphériques**.
-2. Choisis deux sorties, renomme-les et règle leur ordre. Avec VoiceMeeter, tu peux placer **Input** à côté de **AUX Input**.
+2. Choisis deux sorties, renomme-les et règle leur ordre. Par exemple, place le casque à gauche et les enceintes à droite.
 3. Lance une lecture audio, ouvre le mélangeur et glisse le nom de l’application dans l’autre colonne. Certaines applications demandent de relancer la lecture pour changer de sortie.
 
 ## Infos pratiques
