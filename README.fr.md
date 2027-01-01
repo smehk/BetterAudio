@@ -95,3 +95,5 @@ Pour publier depuis main, ouvre **Actions → Windows release → Run workflow**
 </details>
 
 Better Audio par [smehk](https://github.com/smehk) · [Licence et exclusions](LICENSE)
+
+Basé sur [EarTrumpet](https://github.com/File-New-Project/EarTrumpet). Voir les [mentions des tiers](THIRD_PARTY_NOTICES.md).

@@ -95,3 +95,5 @@ Maintainers can run **Actions → Windows release → Run workflow** on main wit
 </details>
 
 Better Audio by [smehk](https://github.com/smehk) · [License and exclusions](LICENSE)
+
+Based on [EarTrumpet](https://github.com/File-New-Project/EarTrumpet). See [third party notices](THIRD_PARTY_NOTICES.md).
